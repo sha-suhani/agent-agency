@@ -1,0 +1,115 @@
+/* A pixel-art office. One fixed palette, in light and dark mode alike. */
+@font-face { font-family: Pixel; src: url(pixel.woff2) format("woff2"); font-display: swap }
+@font-face { font-family: Mono; src: url(mono.woff2) format("woff2"); font-weight: 100 800; font-display: swap }
+:root {
+  color-scheme: light;
+  --paper: #e4e0d0; --ink: #30251d; --soft: #65523f; --green: #0a6636; --yellow: #f2c200; --shade: #3c1c11; --red: #b3261e;
+  --wall: #cbb68d; --floor: #d6c196;
+}
+* { box-sizing: border-box; min-width: 0 }
+body { margin: 0; background: radial-gradient(#c3bda6 1px, transparent 1.4px) 0 0 / 8px 8px var(--paper); color: var(--ink); font: 15px/1.55 Mono, ui-monospace, Menlo, monospace; overflow-x: clip }
+body > header, section { padding-inline: max(4vw, 16px, calc(50vw - 540px)) }
+body > header { display: flex; align-items: center; gap: 18px; height: 68px }
+header strong { font: 400 18px/1 Pixel, monospace; color: var(--green) }
+#busy { flex: 1; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+h1, h2, h3, p, ol { margin: 0 }
+h1, h2, h3 { font-variant-ligatures: none; font-family: Pixel, monospace; font-weight: 400; line-height: 1.4 }
+h2 { font-size: 26px; color: var(--green) }
+section { padding-block: 52px }
+
+button, select { font: inherit; font-weight: 700; color: var(--ink); min-height: 44px; border: 3px solid var(--shade); border-radius: 0; background: var(--paper); padding: 6px 14px }
+button { cursor: pointer; box-shadow: 4px 4px 0 var(--shade) }
+button:hover:not(:disabled) { background: #fff }
+button:active:not(:disabled) { translate: 3px 3px; box-shadow: 1px 1px 0 var(--shade) }
+button:disabled { opacity: .45; cursor: default }
+button.stop { background: var(--red); color: #fff }
+button.stop:hover:not(:disabled) { background: #8f1c15 }
+#start, .main { background: var(--green); color: #fff }
+#start:hover:not(:disabled), .main:hover:not(:disabled) { background: #07502a }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 3px }
+
+/* the office: one picture of who is working with whom */
+#stage { padding-block: 8px 48px }
+#now { min-height: 106px }
+#story { font-size: clamp(17px, 2.1vw, 25px); max-width: 40em; text-wrap: balance }
+#why { margin-top: 6px; color: var(--soft) }
+.bad #story { color: var(--red) }
+#office { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 22px 20px 26px;
+  border: 4px solid var(--green); box-shadow: 6px 6px 0 var(--shade);
+  background: linear-gradient(#8d7350, #8d7350) 0 78px / 100% 5px no-repeat,
+    repeating-linear-gradient(90deg, #f6e6b0 0 112px, #8d7350 112px 118px) 0 12px / 100% 50px no-repeat,
+    linear-gradient(var(--wall) 80px, transparent 80px), repeating-linear-gradient(#0000 0 26px, #bfa877 26px 28px) var(--floor) }
+.team { position: relative }
+.team h2 { width: fit-content; margin: 0 auto 26px; padding: 7px 14px 5px; font-size: 14px; color: #fff; background: var(--shade) }
+.team > div { display: grid; justify-content: center; gap: 12px }
+#lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible }
+#lines path { fill: none; stroke: #8d7350; stroke-width: 3 }
+#lines .edge { stroke: var(--shade); stroke-width: 11 }
+#lines .on { stroke: var(--yellow); stroke-width: 5 }
+#lines .bad { stroke: var(--red); stroke-width: 5; stroke-dasharray: 9 9 }
+.desk { width: 148px; border: 0; padding: 0; background: none; box-shadow: none; font-weight: 400 }
+.desk:hover:not(:disabled) { background: none }
+.desk .who { display: flex; justify-content: center; align-items: flex-end; gap: 8px; height: 60px }
+.desk svg, #card svg { display: block; flex: none; shape-rendering: crispEdges }
+.desk .plate { display: block; padding: 3px 4px 5px; background: var(--shade); color: #fff; border-top: 5px solid #8a5a34; line-height: 1.3; font-size: 13px }
+.desk b { display: block; font: 400 13px/1.5 Pixel, monospace }
+.desk.on .plate { background: var(--yellow); color: var(--ink) }
+.desk.bad .plate { background: var(--red); color: #fff }
+.desk.out .who { filter: grayscale(1); opacity: .5 }
+.desk.out .plate { background: #6f675c }
+.desk:hover b { text-decoration: underline }
+#paper { position: absolute; left: 0; top: 0; width: 24px; height: 30px; margin: -15px 0 0 -12px; opacity: 0; border: 3px solid var(--shade);
+  background: repeating-linear-gradient(#fff 0 4px, #7d7468 4px 6px) }
+#new-job { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 22px; margin-top: 30px }
+#new-job select { margin-left: 6px }
+
+/* lists */
+#break { background: radial-gradient(#d9ad00 1px, transparent 1.4px) 0 0 / 8px 8px var(--yellow); border-block: 4px solid var(--green) }
+.row { display: grid; grid-template-columns: 1fr auto; gap: 4px 24px; align-items: center; padding: 18px 0; border-bottom: 2px solid #3c1c1133 }
+.row:last-child { border: 0; padding-bottom: 0 }
+.row h3 { font-size: 17px; margin-bottom: 4px }
+.row p { max-width: 68ch }
+.row > div:last-of-type { grid-column: 2; grid-row: 1; display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end }
+.result { grid-column: 1 / -1; display: grid; grid-template-columns: 130px 1fr; gap: 8px 20px; margin: 12px 0 6px; padding: 18px 20px; max-width: 920px; background: var(--paper); border: 3px solid var(--shade) }
+.result dt { font-weight: 700; color: var(--green) }
+.result dd { margin: 0 }
+.result .score { font: 400 20px/1.3 Pixel, monospace }
+#jobs > p { padding-top: 12px }
+#record-box { padding-top: 0 }
+summary { cursor: pointer; font: 400 17px/1.6 Pixel, monospace }
+summary span { font: 400 15px Mono, monospace; color: var(--soft); margin-left: 8px }
+#log { padding: 0; list-style: none; max-height: 420px; overflow-y: auto; font-size: 14px }
+#log li { padding: 5px 0; border-bottom: 1px solid #3c1c1126; overflow-wrap: anywhere }
+#log .quiet { color: var(--soft) }
+
+/* panels */
+dialog { border: 4px solid var(--green); padding: 26px; background: var(--paper); color: var(--ink); max-width: none; max-height: none }
+dialog::backdrop { background: #30251dcc }
+#profile { margin: 0 0 0 auto; width: min(450px, 100vw); height: 100% }
+#card h2 { font-size: 28px; margin-top: 12px }
+#card .big { font: 400 34px/1 Pixel, monospace; margin-top: 18px }
+#card dl { display: grid; grid-template-columns: 96px 1fr; gap: 9px 14px; margin: 18px 0 22px; padding-top: 18px; border-top: 2px solid #3c1c1133 }
+#card dt { font-weight: 700; color: var(--green) }
+#card dd { margin: 0 }
+.close { float: right }
+.lights { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 18px; font-weight: 700; color: var(--green) }
+#compare { width: min(900px, 96vw); max-height: 94vh; overflow: auto }
+#pair header { display: flex; justify-content: space-between; align-items: center; gap: 16px }
+#pair figure { margin: 0 }
+#pair > div { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 14px }
+#pair img { display: block; width: 100%; border: 3px solid var(--shade); background: #fff }
+#pair figcaption { font-weight: 700; margin-bottom: 6px }
+
+@media (max-width: 700px) {
+  #now { min-height: 132px }
+  #office { gap: 10px; padding-inline: 8px }
+  .desk { width: 100% }
+  .desk .prop { display: none }
+  .desk .plate { font-size: 12px }
+  .team h2 { font-size: 10px; padding-inline: 6px }
+  .desk b { font-size: 12px }
+  .result { grid-template-columns: 1fr; gap: 2px }
+  .result dd { margin-bottom: 10px }
+  .row:has([data-get]) { grid-template-columns: 1fr }
+  .row:has([data-get]) > div:last-of-type { grid-column: 1; grid-row: auto; justify-content: flex-start; margin-top: 8px }
+}

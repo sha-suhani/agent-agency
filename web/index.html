@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Agent agency</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <strong>Agent agency</strong>
+  <span id="busy" role="status"></span>
+  <button id="stop-all" class="stop">Stop everyone</button>
+</header>
+
+<main>
+  <section id="stage" aria-label="What is happening now">
+    <div id="now" aria-live="polite">
+      <h1 id="story">Opening the office</h1>
+      <p id="why"></p>
+    </div>
+    <div id="office">
+      <svg id="lines" aria-hidden="true"></svg>
+      <div class="team"><h2>Readers</h2><div id="document-read"></div></div>
+      <div class="team"><h2>Builders</h2><div id="report-build"></div></div>
+      <div class="team"><h2>Privacy</h2><div id="privacy-redact"></div></div>
+      <i id="paper" aria-hidden="true"></i>
+    </div>
+    <form id="new-job">
+      <label>Bills <select id="pages"><option>1</option><option>2</option><option selected>3</option></select></label>
+      <label>From <select id="client"></select></label>
+      <button id="start">Start a job</button>
+    </form>
+  </section>
+
+  <section id="break">
+    <h2>Try to break it</h2>
+    <div id="attacks"></div>
+  </section>
+
+  <section>
+    <h2>Finished work</h2>
+    <div id="jobs"><p>Reports appear here.</p></div>
+  </section>
+
+  <section id="record-box">
+    <details id="record">
+      <summary>Full record <span id="intact"></span></summary>
+      <ol id="log"></ol>
+    </details>
+  </section>
+</main>
+
+<dialog id="profile" aria-labelledby="who"><div id="card"></div></dialog>
+<dialog id="compare" aria-label="Original and safe copy"><div id="pair"></div></dialog>
+<script src="app.js"></script>
+</body>
+</html>
